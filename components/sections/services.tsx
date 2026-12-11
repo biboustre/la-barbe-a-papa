@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -45,12 +44,12 @@ export function Services() {
         </div>
 
         <Reveal className="mt-12 flex justify-center">
-          <Link
+          <a
             href={bookingHref}
-            className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-center text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-8 py-4 text-center text-base font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-lg"
           >
             {siteConfig.booking.label}
-          </Link>
+          </a>
         </Reveal>
       </Container>
     </section>

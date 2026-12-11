@@ -1,71 +1,112 @@
-import Link from "next/link";
-import { ContactForm } from "@/components/sections/contact-form";
 import { Container } from "@/components/ui/container";
-import { siteConfig } from "@/config/site";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { siteConfig } from "@/config/site";
 
 export function Contact() {
+  const { contact, openingHours, booking } = siteConfig;
+
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contact.address)}`;
+
   return (
-    <section
-      id="contact"
-      className="scroll-mt-24 bg-zinc-950 py-24 text-white sm:py-32"
-    >
-      <Reveal>
-        <Container className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-300">
-              Contact
-            </p>
+    <section id="contact" className="scroll-mt-24 bg-surface py-24 sm:py-32">
+      <Container>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Contact & accès"
+            title="Venez nous rencontrer."
+            description="Retrouvez La Barbe à Papa au cœur de Saint-Raphaël."
+            centered
+          />
+        </Reveal>
 
-            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
-              Parlons de votre projet.
-            </h2>
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col items-start rounded-2xl border border-brand/20 bg-white/3 p-7 sm:p-8">
+              <h3 className="font-heading text-2xl font-semibold text-foreground">
+                Notre adresse
+              </h3>
 
-            <p className="mt-6 text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
-              Décrivez-nous votre besoin en quelques lignes. Nous reviendrons
-              vers vous rapidement pour échanger sur votre projet et vous
-              proposer une solution adaptée.
-            </p>
+              <address className="mt-5 leading-7 text-muted not-italic">
+                {contact.address}
+              </address>
 
-            <div className="mt-10 space-y-6">
-              <div>
-                <p className="text-sm font-medium text-zinc-500">Téléphone</p>
-                <Link
-                  href={`tel:${siteConfig.contact.phoneHref}`}
-                  className="mt-1 inline-block text-lg font-semibold text-white transition hover:text-brand-300"
+              {contact.phoneDisplay && contact.phoneHref && (
+                <a
+                  href={`tel:${contact.phoneHref}`}
+                  className="mt-4 text-brand transition-colors hover:text-foreground"
                 >
-                  {siteConfig.contact.phoneDisplay}
-                </Link>
-              </div>
+                  {contact.phoneDisplay}
+                </a>
+              )}
 
-              <div>
-                <p className="text-sm font-medium text-zinc-500">Email</p>
-                <Link
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="mt-1 inline-block font-semibold text-white transition hover:text-brand-300"
+              {contact.email && (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="mt-3 break-all text-brand transition-colors hover:text-foreground"
                 >
-                  {siteConfig.contact.email}
-                </Link>
-              </div>
+                  {contact.email}
+                </a>
+              )}
 
-              <div>
-                <p className="text-sm font-medium text-zinc-500">Adresse</p>
-                <p className="mt-1 text-zinc-300">
-                  {siteConfig.contact.address}
-                </p>
-              </div>
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex rounded-lg border border-brand px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-surface"
+              >
+                Voir l&apos;itinéraire
+              </a>
             </div>
+          </Reveal>
 
-            <div className="mt-10 border-t border-white/10 pt-6">
-              <p className="text-sm leading-6 text-zinc-400">
-                Réponse généralement sous 24 à 48 heures ouvrées.
+          <Reveal delay={150} className="h-full">
+            <div className="h-full rounded-2xl border border-brand/20 bg-white/3 p-7 sm:p-8">
+              <h3 className="font-heading text-2xl font-semibold text-foreground">
+                Nos horaires
+              </h3>
+
+              <p className="mt-5 text-muted">{openingHours.days}</p>
+
+              <p className="mt-4 text-3xl font-semibold text-brand">
+                {openingHours.opens.replace(":", "h")} –{" "}
+                {openingHours.closes.replace(":", "h")}
               </p>
-            </div>
-          </div>
 
-          <ContactForm />
-        </Container>
-      </Reveal>
+              <p className="mt-4 text-sm text-muted">Ouvert 7 jours sur 7</p>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={150}>
+          <div className="mt-5 rounded-2xl border border-brand/30 bg-brand/5 p-8 text-center sm:p-12">
+            <h3 className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              Prêt à changer de style ?
+            </h3>
+
+            {booking.url ? (
+              <>
+                <p className="mt-4 text-muted">
+                  Réservez votre prochain rendez-vous en ligne.
+                </p>
+
+                <a
+                  href={booking.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex rounded-lg bg-brand px-7 py-3.5 text-sm font-semibold text-surface transition-colors hover:bg-brand/90"
+                >
+                  {booking.label}
+                </a>
+              </>
+            ) : (
+              <p className="mt-4 text-muted">
+                Retrouvez-nous directement au salon.
+              </p>
+            )}
+          </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }

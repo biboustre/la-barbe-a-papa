@@ -37,12 +37,12 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
+            <a
               href={bookingHref}
               className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-center text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {siteConfig.booking.label}
-            </Link>
+            </a>
 
             <Link
               href={siteConfig.hero.secondaryCta.href}

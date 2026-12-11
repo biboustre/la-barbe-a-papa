@@ -3,42 +3,46 @@ import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 
 export function Footer() {
+  const { contact, openingHours, navigation } = siteConfig;
+
   return (
-    <footer className="border-t border-white/10 bg-zinc-950 text-zinc-400">
+    <footer className="border-t border-brand/20 bg-surface text-muted">
       <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
+        <div className="grid gap-10 py-14 md:grid-cols-3 md:py-16">
           <div>
             <Link
               href="/"
-              className="group inline-flex items-center gap-3"
+              className="inline-flex flex-col"
               aria-label={`${siteConfig.name} - Accueil`}
             >
-              <span className="flex size-10 items-center justify-center rounded-full bg-white text-sm font-bold text-zinc-950 transition-transform duration-300 group-hover:scale-105">
-                {siteConfig.shortName.charAt(0)}
+              <span className="font-heading text-2xl font-semibold text-brand">
+                {siteConfig.name}
               </span>
 
-              <span className="font-bold tracking-tight text-white">
-                {siteConfig.name}
+              <span className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">
+                Coiffeur & Barber
               </span>
             </Link>
 
-            <p className="mt-5 max-w-md text-sm leading-7 text-zinc-400">
+            <p className="mt-5 max-w-sm text-sm leading-7">
               {siteConfig.description}
             </p>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Navigation</p>
+            <h2 className="font-heading text-lg font-semibold text-foreground">
+              Navigation
+            </h2>
 
             <nav
               aria-label="Navigation du pied de page"
-              className="mt-4 flex flex-col items-start gap-3"
+              className="mt-5 flex flex-col items-start gap-3"
             >
-              {siteConfig.navigation.map((item) => (
+              {navigation.map((item) => (
                 <Link
                   key={item.href}
-                  href={item.href}
-                  className="text-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                  href={`/${item.href}`}
+                  className="text-sm transition-colors hover:text-brand"
                 >
                   {item.label}
                 </Link>
@@ -47,37 +51,47 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">Contact</p>
+            <h2 className="font-heading text-lg font-semibold text-foreground">
+              Contact & horaires
+            </h2>
 
-            <div className="mt-4 flex flex-col items-start gap-3 text-sm">
-              <Link
-                href={`tel:${siteConfig.contact.phoneHref}`}
-                className="transition-colors hover:text-white"
-              >
-                {siteConfig.contact.phoneDisplay}
-              </Link>
+            <address className="mt-5 flex flex-col items-start gap-3 text-sm not-italic">
+              <p className="leading-6">{contact.address}</p>
 
-              <Link
-                href={`mailto:${siteConfig.contact.email}`}
-                className="break-all transition-colors hover:text-white"
-              >
-                {siteConfig.contact.email}
-              </Link>
+              {contact.phoneDisplay && contact.phoneHref && (
+                <a
+                  href={`tel:${contact.phoneHref}`}
+                  className="transition-colors hover:text-brand"
+                >
+                  {contact.phoneDisplay}
+                </a>
+              )}
 
-              <p className="leading-6">
-                {siteConfig.contact.address}
+              {contact.email && (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="break-all transition-colors hover:text-brand"
+                >
+                  {contact.email}
+                </a>
+              )}
+            </address>
+
+            <div className="mt-5 space-y-2 text-sm">
+              <p>{openingHours.days}</p>
+
+              <p className="font-semibold text-brand">
+                {openingHours.opens.replace(":", "h")} –{" "}
+                {openingHours.closes.replace(":", "h")}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-brand/20 py-6 text-center text-xs">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Tous droits réservés.
-          </p>
-
-          <p>
-            Site conçu avec soin pour une expérience simple et professionnelle.
+            © {new Date().getFullYear()} {siteConfig.name}. Tous droits
+            réservés.
           </p>
         </div>
       </Container>

@@ -42,12 +42,12 @@ export function Header() {
             </Link>
           ))}
 
-          <Link
+          <a
             href={bookingHref}
             className="ml-3 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md bg-brand px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             {siteConfig.booking.label}
-          </Link>
+          </a>
         </nav>
 
         <button
@@ -97,13 +97,13 @@ export function Header() {
             </Link>
           ))}
 
-          <Link
+          <a
             href={bookingHref}
             onClick={() => setOpen(false)}
             className="mt-3 rounded-md bg-brand px-5 py-3 text-center text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             {siteConfig.booking.label}
-          </Link>
+          </a>
         </Container>
       </nav>
     </header>
