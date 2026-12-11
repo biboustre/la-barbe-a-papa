@@ -1,77 +1,90 @@
-# Next.js Business Starter
+# La Barbe à Papa
 
-Template de site vitrine professionnel, conçu pour être dupliqué et adapté rapidement à des commerces, artisans et indépendants.
+Site vitrine professionnel du salon de coiffure et barber La Barbe à Papa, situé à Saint-Raphaël.
 
-## Stack
+## Stack technique
 
-- Next.js 16.3.3 (App Router)
+- Next.js 16.5.1 (App Router)
 - React 19.2
 - TypeScript strict
 - Tailwind CSS 4.3
-- ESLint / Core Web Vitals
+- ESLint
+- Node.js 24
+- pnpm
 - Server Components par défaut
 
-## Démarrage
+## Installation et démarrage
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Puis ouvre http://localhost:3000.
+Ouvrir http://localhost:3000.
 
-## Personnalisation rapide
+## Fonctionnalités
 
-Commence par `config/site.ts`. Ce fichier centralise le nom, les coordonnées, la navigation, le Hero, les services et les avis.
+- Présentation du salon
+- Prestations et tarifs
+- Galerie de réalisations
+- Horaires et coordonnées
+- Itinéraire Google Maps
+- Intégration de la réservation externe Planity prévue
+- Interface responsive
+- Animations CSS avec Intersection Observer
+- Respect des préférences de réduction des animations
+- Référencement naturel local
 
-Ensuite adapte :
+## Configuration
 
-1. Les textes et coordonnées dans `config/site.ts`.
-2. Les couleurs dans `app/globals.css`.
-3. Les sections dans `components/sections/`.
-4. Le domaine dans `siteConfig.url`.
-5. Les vraies photos du client avec `next/image` si nécessaire.
+Le fichier `config/site.ts` centralise les informations du salon :
 
-## Formulaire de contact
+- Identité et coordonnées
+- Horaires d'ouverture
+- Prestations et tarifs
+- Navigation
+- Contenus et images
+- URL du site
+- URL de réservation Planity
 
-Le formulaire fonctionne avec l'API REST de Resend sans SDK supplémentaire. Copie `.env.example` vers `.env.local` et renseigne :
+Aucune variable d'environnement n'est actuellement nécessaire au fonctionnement du site.
 
-```env
-RESEND_API_KEY=...
-CONTACT_TO_EMAIL=...
-CONTACT_FROM_EMAIL=...
+## Architecture
+
+```text
+app/                     Routes, layout et SEO technique
+components/layout/       Header et Footer
+components/sections/     Sections du site
+components/ui/           Composants réutilisables
+config/site.ts           Contenu et configuration du salon
+public/images/           Images du salon
 ```
 
-Sans ces variables, le site reste utilisable et le formulaire indique au visiteur de contacter l'entreprise par email ou téléphone.
-
-## Vérifications avant livraison
+## Vérifications techniques
 
 ```bash
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm audit
 ```
 
-Vérifie aussi :
+## Vérifications avant mise en production
 
-- textes, prix et mentions légales ;
-- téléphone, email et adresse ;
-- domaine canonique ;
-- formulaire ;
-- affichage mobile ;
-- images optimisées ;
-- Lighthouse / accessibilité ;
-- politique de confidentialité si collecte de données.
+- Validation des textes, prestations et tarifs
+- Validation des coordonnées et horaires
+- Validation des photographies et des droits d'utilisation
+- Configuration et test du lien Planity
+- Configuration du domaine et des URL canoniques
+- Mentions légales et confidentialité
+- Accessibilité et navigation clavier
+- Affichage mobile, tablette et ordinateur
+- Performances et référencement local
 
-## Architecture
+## Principes techniques
 
-```text
-app/                     Routes, metadata, SEO technique et API
-components/layout/       Header / Footer
-components/sections/     Sections métier de la landing page
-components/ui/           Petits composants de présentation réutilisables
-config/site.ts           Contenu et configuration du client
-public/                   Images et ressources statiques
-```
+Le projet privilégie une architecture simple, maintenable et performante.
 
-L'objectif est volontairement de rester simple : pas de state manager, pas de TanStack Query, pas de CMS et pas de bibliothèque d'animation tant que le besoin ne le justifie pas.
+Les Server Components sont utilisés par défaut. Les Client Components sont réservés aux interactions nécessitant JavaScript.
+
+La réservation est destinée à être gérée par Planity, sans système de réservation interne ni base de données supplémentaire.
