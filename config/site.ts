@@ -1,143 +1,131 @@
 export const siteConfig = {
-  name: "Atelier Nova",
-  shortName: "Nova",
+  name: "La Barbe à Papa",
+  shortName: "La Barbe à Papa",
   description:
-    "Un site vitrine moderne pour présenter votre activité, rassurer vos clients et faciliter la prise de contact.",
+    "Salon de coiffure et barber à Saint-Raphaël. Découvrez nos prestations de coupe, taille de barbe, coloration, soins du visage et tresses.",
   url: "https://example.com",
   locale: "fr_FR",
   contact: {
-    phoneDisplay: "06 12 34 56 78",
-    phoneHref: "+33612345678",
-    email: "bonjour@example.com",
-    address: "12 rue du Commerce, 75000 Paris",
-    city: "Paris",
+    phoneDisplay: "",
+    phoneHref: "",
+    email: "",
+    address: "123 rue Waldeck-Rousseau, 83700 Saint-Raphaël",
+    city: "Saint-Raphaël",
+  },
+  openingHours: {
+    days: "Du lundi au samedi",
+    opens: "09:00",
+    closes: "20:00",
+    closedDays: "Dimanche",
+  },
+  booking: {
+    provider: "Planity",
+    url: null,
+    label: "Prendre rendez-vous",
   },
   navigation: [
-    { label: "Services", href: "#services" },
-    { label: "Réalisations", href: "#projects" },
-    { label: "À propos", href: "#about" },
-    { label: "Avis", href: "#testimonials" },
+    { label: "Prestations", href: "#services" },
+    { label: "Galerie", href: "#projects" },
+    { label: "Le salon", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "Entreprise locale • Service de proximité",
-    title: "Un savoir-faire local, présenté avec professionnalisme.",
+    eyebrow: "Coiffeur & Barber à Saint-Raphaël",
+    title: "Votre style, notre savoir-faire.",
     description:
-      "Nous accompagnons nos clients avec des prestations fiables, humaines et adaptées à leurs besoins.",
-    primaryCta: { label: "Demander un devis", href: "#contact" },
-    secondaryCta: { label: "Découvrir nos services", href: "#services" },
+      "Découvrez La Barbe à Papa, votre salon de coiffure et barber à Saint-Raphaël. Coupe, barbe, coloration et tresses : affirmez votre style.",
+    primaryCta: {
+      label: "Prendre rendez-vous",
+      href: "#contact",
+    },
+    secondaryCta: {
+      label: "Découvrir nos prestations",
+      href: "#services",
+    },
     image: {
       src: "/images/hero/hero-main.png",
-      alt: "Présentation professionnelle du savoir-faire d'Atelier Nova",
+      alt: "",
     },
   },
   services: [
     {
-      title: "Service principal",
-      description:
-        "Présente ici le service le plus important de l'entreprise et son bénéfice client.",
+      title: "Coupe",
+      description: "Une coupe adaptée à votre style et à vos envies.",
+      price: 17,
     },
     {
-      title: "Accompagnement personnalisé",
-      description:
-        "Explique ce qui différencie l'entreprise et la manière dont elle accompagne ses clients.",
+      title: "Barbe",
+      description: "Une taille de barbe précise et des contours soignés.",
+      price: 10,
     },
     {
-      title: "Intervention rapide",
-      description:
-        "Mets en avant la disponibilité, la zone d'intervention ou un engagement concret.",
+      title: "Coupe + barbe",
+      description: "Une prestation complète pour votre coupe et votre barbe.",
+      price: 25,
+    },
+    {
+      title: "Coloration",
+      description: "Une coloration adaptée au résultat souhaité.",
+      price: 70,
+    },
+    {
+      title: "Barbe + soin du visage",
+      description: "Associez l'entretien de votre barbe à un soin du visage.",
+      price: 40,
+    },
+    {
+      title: "Tresses",
+      description: "Des coiffures tressées adaptées à votre style.",
+      price: null,
     },
   ],
 
   projects: {
-    eyebrow: "Nos réalisations",
-    title: "Quelques projets qui illustrent notre savoir-faire.",
+    eyebrow: "Notre galerie",
+    title: "Découvrez notre univers.",
     description:
-      "Présentez ici une sélection de réalisations représentatives pour aider les visiteurs à se projeter.",
-    items: [
-      {
-        title: "Projet résidentiel",
-        category: "Aménagement",
-        description:
-          "Une réalisation pensée pour combiner esthétique, fonctionnalité et finitions soignées.",
-        image: {
-          src: "/images/projects/project-residential.png",
-          alt: "Projet résidentiel réalisé par Atelier Nova",
-        },
-      },
-      {
-        title: "Projet professionnel",
-        category: "Entreprise",
-        description:
-          "Un projet adapté aux contraintes d’un espace professionnel et aux besoins du client.",
-        image: {
-          src: "/images/projects/project-custom.png",
-          alt: "Projet professionnel réalisé par Atelier Nova",
-        },
-      },
-      {
-        title: "Intervention sur mesure",
-        category: "Sur mesure",
-        description:
-          "Une prestation personnalisée avec une attention particulière portée aux détails.",
-        image: {
-          src: "/images/projects/project-professional.png",
-          alt: "Intervention sur mesure réalisée par Atelier Nova",
-        },
-      },
-    ],
+      "Découvrez La Barbe à Papa, son espace et son univers à travers notre galerie de photos.",
+    items: [] as readonly {
+      title: string;
+      category: string;
+      description: string;
+      image: {
+        src: string;
+        alt: string;
+      };
+    }[],
   },
 
   about: {
-    eyebrow: "À propos",
-    title: "Une relation de confiance avant tout.",
+    eyebrow: "Le salon",
+    title: "Un salon dédié à votre style.",
     description:
-      "Présentez ici l'entreprise, son expérience, sa manière de travailler et ce qui la différencie. Cette section doit donner au visiteur une raison concrète de vous faire confiance.",
-    advice:
-      "Conseil : privilégiez des éléments précis et vérifiables comme l'ancienneté, la zone d'intervention, les certifications ou le nombre de projets réalisés.",
+      "Situé à Saint-Raphaël, La Barbe à Papa vous accueille pour vos coupes, tailles de barbe, colorations, soins du visage et coiffures tressées.",
+    advice: "Retrouvez-nous du lundi au samedi, de 9h à 20h sans interruption.",
     highlights: [
       {
-        title: "Interlocuteur unique",
-        description:
-          "Un contact clair du premier échange jusqu’à la livraison.",
+        title: "Coiffure",
+        description: "Des coupes adaptées à votre style et à vos envies.",
       },
       {
-        title: "Devis transparent",
-        description:
-          "Des prestations définies à l’avance, sans mauvaise surprise.",
+        title: "Barber",
+        description: "Taille de barbe et entretien des contours.",
       },
       {
-        title: "Travail soigné",
-        description:
-          "Une attention portée aux détails, au rendu et à la qualité.",
+        title: "Coloration et tresses",
+        description: "Des prestations pour personnaliser votre coiffure.",
       },
       {
-        title: "Service local",
-        description:
-          "Une relation de proximité avec une entreprise accessible.",
+        title: "Au cœur de Saint-Raphaël",
+        description: "Un salon ouvert six jours sur sept, de 9h à 20h.",
       },
     ],
   },
-  testimonials: [
-    {
-      quote:
-        "Service impeccable, équipe réactive et résultat conforme à nos attentes.",
-      author: "Camille R.",
-      context: "Cliente",
-    },
-    {
-      quote:
-        "Très bonne communication du début à la fin. Je recommande sans hésiter.",
-      author: "Thomas M.",
-      context: "Client",
-    },
-    {
-      quote:
-        "Une prestation sérieuse, claire et réalisée dans les délais annoncés.",
-      author: "Sarah L.",
-      context: "Cliente",
-    },
-  ],
+  testimonials: [] as readonly {
+    quote: string;
+    author: string;
+    context: string;
+  }[],
 } as const;
 
 export type SiteConfig = typeof siteConfig;
