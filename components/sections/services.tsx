@@ -1,62 +1,56 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { siteConfig } from "@/config/site";
 import { Reveal } from "@/components/ui/reveal";
+import { siteConfig } from "@/config/site";
 
 export function Services() {
+  const bookingHref = siteConfig.booking.url ?? "#contact";
+
   return (
     <section
       id="services"
-      className="scroll-mt-24 border-b border-zinc-200 bg-zinc-50 py-24 sm:py-32"
+      className="scroll-mt-24 border-b border-brand/20 bg-surface py-24 sm:py-32"
     >
       <Container>
         <Reveal>
           <SectionHeading
-            eyebrow="Nos services"
-            title="Un savoir-faire pensé pour vos besoins."
-            description="Découvrez nos principales prestations et choisissez celle qui correspond à votre projet."
+            eyebrow="Nos prestations"
+            title="Des prestations adaptées à votre style."
+            description="Découvrez nos services et nos tarifs."
+            centered
           />
+        </Reveal>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3 ">
-            {siteConfig.services.map((service, index) => {
-              const serviceNumber = String(index + 1).padStart(2, "0");
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {siteConfig.services.map((service, index) => (
+            <Reveal key={service.title} delay={index * 150} className="h-full">
+              <article className="flex h-full flex-col rounded-2xl border border-brand/20 bg-white/3 p-7 transition-colors duration-300 hover:border-brand/60 sm:p-8">
+                <h3 className="font-heading text-2xl font-semibold text-foreground">
+                  {service.title}
+                </h3>
 
-              return (
-                <article
-                  key={service.title}
-                  className="group relative flex min-h-72 flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-zinc-950/5 sm:p-8"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-100/60 blur-3xl transition duration-300 group-hover:bg-brand-200/70"
-                  />
+                <p className="mt-4 text-3xl font-semibold text-brand">
+                  {service.price !== null
+                    ? `${service.price} €`
+                    : "Nous consulter"}
+                </p>
 
-                  <div className="relative flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">
-                      {serviceNumber}
-                    </span>
+                <p className="mt-5 leading-7 text-muted">
+                  {service.description}
+                </p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
 
-                    <span
-                      aria-hidden="true"
-                      className="text-2xl text-zinc-300 transition duration-300 group-hover:translate-x-1 group-hover:text-brand-600"
-                    >
-                      →
-                    </span>
-                  </div>
-
-                  <div className="relative mt-auto pt-12">
-                    <h3 className="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-4 leading-7 text-zinc-600">
-                      {service.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+        <Reveal className="mt-12 flex justify-center">
+          <Link
+            href={bookingHref}
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-6 py-3 text-center text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            {siteConfig.booking.label}
+          </Link>
         </Reveal>
       </Container>
     </section>
