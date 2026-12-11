@@ -102,6 +102,10 @@ export const siteConfig = {
     description:
       "Situé à Saint-Raphaël, La Barbe à Papa vous accueille pour vos coupes, tailles de barbe, colorations, soins du visage et coiffures tressées.",
     advice: "Retrouvez-nous du lundi au samedi, de 9h à 20h sans interruption.",
+    image: {
+      src: "/images/about/la-barbe-a-papa-salon.webp",
+      alt: "Intérieur du salon La Barbe à Papa avec ses fauteuils de coiffure, ses miroirs lumineux et son espace d'attente.",
+    },
     highlights: [
       {
         title: "Coiffure",
