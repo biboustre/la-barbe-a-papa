@@ -13,10 +13,9 @@ export const siteConfig = {
     city: "Saint-Raphaël",
   },
   openingHours: {
-    days: "Du lundi au samedi",
+    days: "Du lundi au dimanche",
     opens: "09:00",
-    closes: "20:00",
-    closedDays: "Dimanche",
+    closes: "19:00",
   },
   booking: {
     provider: "Planity",
@@ -25,7 +24,7 @@ export const siteConfig = {
   },
   navigation: [
     { label: "Prestations", href: "#services" },
-    { label: "Galerie", href: "#projects" },
+    { label: "Galerie", href: "#gallery" },
     { label: "Le salon", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
@@ -80,20 +79,33 @@ export const siteConfig = {
     },
   ],
 
-  projects: {
+  gallery: {
     eyebrow: "Notre galerie",
-    title: "Découvrez notre univers.",
-    description:
-      "Découvrez La Barbe à Papa, son espace et son univers à travers notre galerie de photos.",
-    items: [] as readonly {
-      title: string;
-      category: string;
-      description: string;
-      image: {
-        src: string;
-        alt: string;
-      };
-    }[],
+    title: "Découvrez notre savoir-faire.",
+    description: "Découvrez nos réalisations et l'univers de La Barbe à Papa.",
+    items: [
+      {
+        title: "Dégradé avec raie",
+        image: {
+          src: "/images/gallery/coupe-degrade-raie.webp",
+          alt: "Coupe masculine avec dégradé progressif et raie sur le côté.",
+        },
+      },
+      {
+        title: "Dégradé texturé",
+        image: {
+          src: "/images/gallery/coupe-degrade-texture.webp",
+          alt: "Coupe masculine avec cheveux texturés et dégradé sur les côtés.",
+        },
+      },
+      {
+        title: "Notre espace coiffure",
+        image: {
+          src: "/images/gallery/espace-coiffure.webp",
+          alt: "Espace coiffure du salon La Barbe à Papa à Saint-Raphaël.",
+        },
+      },
+    ],
   },
 
   about: {
@@ -101,7 +113,7 @@ export const siteConfig = {
     title: "Un salon dédié à votre style.",
     description:
       "Situé à Saint-Raphaël, La Barbe à Papa vous accueille pour vos coupes, tailles de barbe, colorations, soins du visage et coiffures tressées.",
-    advice: "Retrouvez-nous du lundi au samedi, de 9h à 20h sans interruption.",
+    advice: "Retrouvez-nous tous les jours, de 9h à 19h.",
     image: {
       src: "/images/about/la-barbe-a-papa-salon.webp",
       alt: "Intérieur du salon La Barbe à Papa avec ses fauteuils de coiffure, ses miroirs lumineux et son espace d'attente.",
@@ -121,7 +133,7 @@ export const siteConfig = {
       },
       {
         title: "Au cœur de Saint-Raphaël",
-        description: "Un salon ouvert six jours sur sept, de 9h à 20h.",
+        description: "Un salon de proximité situé rue Waldeck-Rousseau.",
       },
     ],
   },
