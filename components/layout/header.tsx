@@ -8,49 +8,52 @@ import { siteConfig } from "@/config/site";
 export function Header() {
   const [open, setOpen] = useState(false);
 
+  const bookingHref = siteConfig.booking.url ?? "/#contact";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/85 backdrop-blur-xl">
-      <Container className="flex h-20 items-center justify-between">
+    <header className="sticky top-0 z-40 border-b border-brand/20 bg-surface/95 backdrop-blur-xl">
+      <Container className="flex h-20 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex items-center gap-3"
+          onClick={() => setOpen(false)}
+          className="flex flex-col rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           aria-label={`${siteConfig.name} - Accueil`}
         >
-          <span className="flex size-10 items-center justify-center rounded-full bg-zinc-950 text-sm font-bold text-white transition-transform duration-300 group-hover:scale-105">
-            {siteConfig.shortName.charAt(0)}
+          <span className="font-heading text-xl font-semibold tracking-tight text-brand sm:text-2xl">
+            {siteConfig.name}
           </span>
 
-          <span className="font-bold tracking-tight text-zinc-950">
-            {siteConfig.name}
+          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+            Coiffeur & Barber
           </span>
         </Link>
 
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {siteConfig.navigation.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+              href={`/${item.href}`}
+              className="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {item.label}
             </Link>
           ))}
 
           <Link
-            href="#contact"
-            className="ml-3 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+            href={bookingHref}
+            className="ml-3 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md bg-brand px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
-            Demander un devis
+            {siteConfig.booking.label}
           </Link>
         </nav>
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="flex size-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-950 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 md:hidden"
+          className="flex size-11 shrink-0 items-center justify-center rounded-md border border-brand/40 text-brand transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -75,34 +78,34 @@ export function Header() {
         </button>
       </Container>
 
-      {open ? (
-        <nav
-          id="mobile-navigation"
-          aria-label="Navigation mobile"
-          className="border-t border-zinc-200/70 bg-white md:hidden"
-        >
-          <Container className="flex flex-col gap-1 py-4">
-            {siteConfig.navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950"
-              >
-                {item.label}
-              </Link>
-            ))}
-
+      <nav
+        id="mobile-navigation"
+        aria-label="Navigation mobile"
+        className={`border-t border-brand/20 bg-surface ${
+          open ? "block" : "hidden"
+        } lg:hidden`}
+      >
+        <Container className="flex flex-col gap-1 py-4">
+          {siteConfig.navigation.map((item) => (
             <Link
-              href="#contact"
+              key={item.href}
+              href={`/${item.href}`}
               onClick={() => setOpen(false)}
-              className="mt-3 rounded-full bg-zinc-950 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-zinc-800"
+              className="rounded-md px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-brand/10 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
             >
-              Demander un devis
+              {item.label}
             </Link>
-          </Container>
-        </nav>
-      ) : null}
+          ))}
+
+          <Link
+            href={bookingHref}
+            onClick={() => setOpen(false)}
+            className="mt-3 rounded-md bg-brand px-5 py-3 text-center text-sm font-semibold text-surface transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            {siteConfig.booking.label}
+          </Link>
+        </Container>
+      </nav>
     </header>
   );
 }

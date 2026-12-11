@@ -43,8 +43,8 @@ export const siteConfig = {
       href: "#services",
     },
     image: {
-      src: "/images/hero/hero-main.png",
-      alt: "",
+      src: "/images/hero/la-barbe-a-papa-interieur.webp",
+      alt: "Intérieur du salon La Barbe à Papa avec fauteuils de coiffure, miroirs lumineux et mur végétal.",
     },
   },
   services: [
