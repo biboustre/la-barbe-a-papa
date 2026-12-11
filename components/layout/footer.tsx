@@ -88,11 +88,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand/20 py-6 text-center text-xs">
+        <div className="flex flex-col items-center gap-4 border-t border-brand/20 py-6 text-center text-xs sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. Tous droits
             réservés.
           </p>
+
+          <Link
+            href="/mentions-legales"
+            className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            Mentions légales
+          </Link>
         </div>
       </Container>
     </footer>
