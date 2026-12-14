@@ -9,13 +9,6 @@
   --color-brand: #c9aa78;
   --color-foreground: #ffffff;
   --color-muted: #aaaaaa;
-
-  /* Temporary legacy palette */
-  --color-brand-50: oklch(0.97 0.02 250);
-  --color-brand-100: oklch(0.93 0.04 250);
-  --color-brand-500: oklch(0.58 0.19 252);
-  --color-brand-600: oklch(0.51 0.2 252);
-  --color-brand-700: oklch(0.45 0.18 252);
 }
 
 :root {
@@ -67,20 +60,21 @@ body {
   animation: fade-in 700ms ease-out both;
 }
 
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(16px);
+.reveal {
   transition:
     opacity 700ms ease-out,
     transform 700ms ease-out;
 }
 
-.reveal-visible {
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal[data-reveal="hidden"]:focus-within {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 700ms ease-out,
-    transform 700ms ease-out;
+  transform: none;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,15 +93,7 @@ body {
     transition-delay: 0ms !important;
   }
 
-  .reveal-hidden,
-  .reveal-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (scripting: none) {
-  .reveal-hidden {
+  .reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
   }

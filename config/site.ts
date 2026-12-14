@@ -151,11 +151,6 @@ export const siteConfig = {
       },
     ],
   },
-  testimonials: [] as readonly {
-    quote: string;
-    author: string;
-    context: string;
-  }[],
 } as const;
 
 export type SiteConfig = typeof siteConfig;
