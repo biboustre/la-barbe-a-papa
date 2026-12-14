@@ -3,7 +3,12 @@ import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteConfig.url}/sitemap.xml`
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    ...(siteConfig.indexable
+      ? { sitemap: `${siteConfig.url}/sitemap.xml` }
+      : {}),
   };
 }

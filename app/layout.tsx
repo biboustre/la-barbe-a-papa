@@ -20,20 +20,22 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.contact.city}`,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  alternates: { canonical: "/" },
+  applicationName: siteConfig.name,
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.url,
     siteName: siteConfig.name,
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: siteConfig.indexable,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
